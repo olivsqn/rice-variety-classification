@@ -104,7 +104,7 @@ memakai subset dari dataset asli.
 
 ## 8. Demo
 
-Tautan aplikasi: (isi link Streamlit Community Cloud setelah deploy)
+Tautan aplikasi: (https://uap-rice-variety-classification.streamlit.app/)
 
 ## 9. Referensi
 
