@@ -48,7 +48,7 @@ https://doi.org/10.1016/j.compag.2021.106285
 ## 4. Instalasi dan Menjalankan Aplikasi
 
 ```bash
-git clone git clone https://github.com/olivsqn/rice-variety-classification.git
+git clone https://github.com/olivsqn/rice-variety-classification.git
 cd rice-variety-classification
 pip install -r requirements.txt
 streamlit run app.py
