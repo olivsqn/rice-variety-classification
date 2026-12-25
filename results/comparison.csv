@@ -1,0 +1,4 @@
+Model,Akurasi,Precision (macro),Recall (macro),F1-score (macro),Waktu training (detik),Parameter,Ukuran file (MB)
+CNN,0.9178,0.9279,0.9178,0.916,554.8,111301,1.41
+MobileNetV2,0.984,0.9842,0.984,0.984,339.7,2264389,9.71
+MobileNetV2 (fine-tuned),0.9853,0.9854,0.9853,0.9853,523.3,2264389,21.94
