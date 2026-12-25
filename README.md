@@ -2,7 +2,7 @@
 
 Proyek Ujian Akhir Pembelajaran Mesin, Laboratorium Informatika, Universitas Muhammadiyah Malang.
 
-**Nama:** (isi nama) | **NIM:** (isi NIM)
+**Nama:** (Olivia Saqina Wardany) | **NIM:** (202510370110057)
 
 > Catatan untuk diri sendiri: ini template. Angka pada bagian Hasil harus diisi dari output
 > training-mu sendiri, dan kalimat analisisnya ditulis ulang dengan bahasamu.
