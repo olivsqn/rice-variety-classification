@@ -4,8 +4,6 @@ Proyek Ujian Akhir Pembelajaran Mesin, Laboratorium Informatika, Universitas Muh
 
 **Nama:** (Olivia Saqina Wardany) | **NIM:** (202510370110057)
 
-> Catatan untuk diri sendiri: ini template. Angka pada bagian Hasil harus diisi dari output
-> training-mu sendiri, dan kalimat analisisnya ditulis ulang dengan bahasamu.
 
 ## 1. Deskripsi Proyek
 
@@ -77,30 +75,26 @@ Kedua model memakai input 224x224, augmentasi yang sama (flip dan rotasi), optim
 | MobileNetV2 | Pretrained ImageNet, base dibekukan, GlobalAveragePooling, Dropout 0,3, Dense softmax 5 kelas |
 | MobileNetV2 (fine-tuned) | 30 layer terakhir base dibuka, dilatih lagi maksimal 5 epoch dengan learning rate 1e-5 |
 
-Alasan memilih kedua model: (tulis alasanmu sendiri, misalnya CNN sebagai pembanding dasar dan
-MobileNetV2 sebagai model ringan berbasis transfer learning).
+Alasan memilih kedua model: CNN buatan sendiri digunakan sebagai model pembanding karena memiliki struktur yang lebih sederhana dan dilatih dari awal. Jadi, kita bisa melihat kemampuan model sederhana dalam membedakan jenis beras. Sedangkan MobileNetV2 dipilih karena sudah dilatih menggunakan dataset ImageNet dan memiliki ukuran model yang ringan, sehingga lebih cocok digunakan pada aplikasi web yang memiliki keterbatasan sumber daya.
 
 ## 6. Hasil dan Analisis
 
-Hasil pada data test (isi dari `results/comparison.csv`):
-
 | Model | Akurasi | Precision | Recall | F1-score | Waktu training (detik) | Parameter | Ukuran file (MB) |
 |---|---|---|---|---|---|---|---|
-| CNN | ... | ... | ... | ... | ... | ... | ... |
-| MobileNetV2 | ... | ... | ... | ... | ... | ... | ... |
-| MobileNetV2 (fine-tuned) | ... | ... | ... | ... | ... | ... | ... |
+| CNN | 0,9178 | 0,9279 | 0,9178 | 0,9160 | 554,8 | 111.301 | 1,41 |
+| MobileNetV2 | 0,9840 | 0,9842 | 0,9840 | 0,9840 | 339,7 | 2.264.389 | 9,71 |
+| MobileNetV2 (fine-tuned) | 0,9853 | 0,9854 | 0,9853 | 0,9853 | 523,3 | 2.264.389 | 21,94 |
 
 Grafik pendukung ada di folder `results/`: kurva training (`kurva_training.png`), confusion
 matrix (`cm_*.png`), contoh gambar, dan jumlah data per kelas.
 
-**Analisis** (tulis dengan bahasamu sendiri setelah melihat hasil):
+**Analisis** 
 
-- Model mana yang lebih akurat dan berapa selisihnya?
-- Model mana yang lebih ringan atau lebih cepat dilatih?
-- Varietas mana yang paling sering tertukar dan kemungkinan alasannya?
-- Apakah ada tanda overfitting pada kurva training?
-- Apakah fine-tuning meningkatkan hasil?
-- Hasil pada foto beras dari HP (di luar dataset), dan apa artinya bagi generalisasi model.
+Berdasarkan hasil pengujian terhadap 2.250 gambar, MobileNetV2 mendapatkan akurasi sebesar 98,40%, lebih tinggi dibandingkan CNN buatan sendiri yang hanya mendapatkan 91,78%. MobileNetV2 juga lebih unggul dalam precision, recall, dan F1-score. Hal ini menunjukkan bahwa fitur yang sudah dipelajari MobileNetV2 dari ImageNet membantunya mengenali perbedaan bentuk beras dengan lebih baik dibandingkan CNN yang dilatih dari awal.
+
+Dari segi waktu pelatihan, MobileNetV2 lebih cepat, yaitu 339,7 detik, sedangkan CNN membutuhkan 554,8 detik. Hal ini karena pada MobileNetV2 hanya bagian lapisan akhirnya yang dilatih. Namun, CNN memiliki ukuran file yang jauh lebih kecil, yaitu 1,41 MB dengan 111.301 parameter, sedangkan MobileNetV2 berukuran 9,71 MB dengan 2.264.389 parameter.
+
+Setelah dilakukan fine-tuning, akurasi MobileNetV2 meningkat dari 98,40% menjadi 98,53%. Namun, peningkatannya hanya sedikit, sekitar 0,13 poin, sedangkan waktu training bertambah sekitar 184 detik dan ukuran file menjadi 21,94 MB. Jadi, fine-tuning belum memberikan peningkatan yang terlalu signifikan pada dataset ini.
 
 ## 7. Keterbatasan
 
